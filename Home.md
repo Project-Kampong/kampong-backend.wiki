@@ -10,11 +10,11 @@
 
 ## REST API Service
 
-### Pagination
+### Default Query Params
 
-Pagination is supported on `GET ALL...` endpoints (excluding `GET ALL...FOR...` eg. `Get all FAQs for a listing`)
+The default query params input is supported on all `GET ALL...` endpoints (excluding `GET ALL...FOR...` eg. `Get all FAQs for a listing`)
 
-For these endpoints, the following query params are accepted:
+The default query params accepted are:
 1. `page`
 2. `limit`
 3. `sort`
@@ -60,4 +60,45 @@ Exact keyword to filter by. Multiple filters can be stacked (see `eg` above) to 
 
 ```bash
 /api/users?page=2&limit=10&select=name,email&sort=name desc&name=Ron&email=ron@gmail.com
+```
+
+#### Pagination
+
+Pagination information is provided in all endpoints that accept the default query params.
+
+##### Sample response body with pagination info
+Request URI: `/api/faqs?limit=3`
+
+Response body
+```json
+{
+    "success": true,
+    "count": 25,
+    "pagination": {
+        "next": {
+            "page": 2,
+            "limit": 3
+        }
+    },
+    "data": [
+        {
+            "faq_id": 1,
+            "listing_id": 8,
+            "question": "consequat nulla nisl nunc nisl duis bibendum felis",
+            "answer": "24/7"
+        },
+        {
+            "faq_id": 2,
+            "listing_id": 5,
+            "question": "mus vivamus vestibulum sagittis sapien cum sociis natoque penatibus et magnis dis",
+            "answer": "Graphic Interface"
+        },
+        {
+            "faq_id": 3,
+            "listing_id": 15,
+            "question": "mauris vulputate elementum nullam varius nulla facilisi cras",
+            "answer": "conglomeration"
+        }
+    ]
+}
 ```
