@@ -1,5 +1,3 @@
-# Kampong Backend Wiki
-
 ## Useful links
 
 [Repo README](https://github.com/Project-Kampong/kampong-backend/blob/master/README.md)
