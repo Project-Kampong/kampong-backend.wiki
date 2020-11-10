@@ -65,34 +65,38 @@ Exact keyword to filter by. Multiple filters can be stacked (see `eg` above) to 
 Pagination information is provided in all endpoints that accept the default query params.
 
 ##### Sample response body with pagination info
-Request URI: `/api/faqs?limit=3`
+Request URI: `/api/faqs?page=2&limit=3`
 
-Response body
+Response body:
 ```json
 {
     "success": true,
-    "count": 25,
+    "count": 8,
     "pagination": {
+        "prev": {
+            "page": 1,
+            "limit": 3
+        },
         "next": {
-            "page": 2,
+            "page": 3,
             "limit": 3
         }
     },
     "data": [
         {
-            "faq_id": 1,
+            "faq_id": 4,
             "listing_id": 8,
             "question": "consequat nulla nisl nunc nisl duis bibendum felis",
             "answer": "24/7"
         },
         {
-            "faq_id": 2,
+            "faq_id": 5,
             "listing_id": 5,
             "question": "mus vivamus vestibulum sagittis sapien cum sociis natoque penatibus et magnis dis",
             "answer": "Graphic Interface"
         },
         {
-            "faq_id": 3,
+            "faq_id": 6,
             "listing_id": 15,
             "question": "mauris vulputate elementum nullam varius nulla facilisi cras",
             "answer": "conglomeration"
